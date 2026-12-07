@@ -8,6 +8,10 @@
 ![PHP Version](https://img.shields.io/badge/PHP-8.3+-blue)
 ![Code Style](https://img.shields.io/badge/Code%20Style-FundrikStandard-blueviolet)
 
+![PHPStan](https://img.shields.io/badge/PHPStan-level%2010-brightgreen)
+![PHPUnit](https://img.shields.io/badge/PHPUnit-100%25%20coverage-brightgreen)
+![Infection](https://img.shields.io/badge/Infection-100%25%20killed-brightgreen)
+
 Fundrik Toolbox provides small utilities for handling values from configuration, decoded JSON, request payloads, database rows, and other weakly typed boundaries. It validates a deliberately narrow set of input shapes instead of relying on PHP's implicit coercion rules.
 
 ## Requirements
@@ -24,6 +28,7 @@ composer require fundrik/toolbox
 ## Capabilities
 
 - Strictly convert raw values to `bool`, `int`, `float`, `string`, or `DateTimeImmutable`.
+- Check whether arrays have string keys, optionally requiring string values.
 - Preserve `null` explicitly through nullable conversion methods.
 - Extract required or optional typed values from associative arrays.
 - Distinguish a missing key from a present `null` value.
@@ -42,6 +47,15 @@ $started_at = TypeCaster::to_datetime_immutable(
 	'2026-10-02 09:30:00',
 	'Y-m-d H:i:s',
 );
+```
+
+Use `ArrayValidator` to check array shapes at input boundaries:
+
+```php
+use Fundrik\Toolbox\ArrayValidator;
+
+$has_string_keys = ArrayValidator::is_array_with_string_keys($input);
+$has_string_keys_and_values = ArrayValidator::is_array_with_string_keys_and_values($input);
 ```
 
 Use `ArrayExtractor` at an associative-array boundary:

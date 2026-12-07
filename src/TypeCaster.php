@@ -254,9 +254,8 @@ final readonly class TypeCaster {
 
 		$date_time = DateTimeImmutable::createFromFormat( $format, $value );
 		$errors = DateTimeImmutable::getLastErrors();
-		$has_errors = $errors !== false && ( $errors['warning_count'] > 0 || $errors['error_count'] > 0 );
 
-		if ( $date_time instanceof DateTimeImmutable && ! $has_errors ) {
+		if ( $date_time instanceof DateTimeImmutable && $errors === false ) {
 			return $date_time;
 		}
 
